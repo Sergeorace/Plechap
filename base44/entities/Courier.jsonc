@@ -1,0 +1,80 @@
+{
+  "name": "Courier",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Compte utilisateur du livreur"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "zone": {
+      "type": "string"
+    },
+    "vehicle": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "en_attente",
+        "verifie",
+        "suspendu"
+      ]
+    },
+    "rating": {
+      "type": "number"
+    },
+    "deliveries_count": {
+      "type": "number"
+    },
+    "verified_at": {
+      "type": "string"
+    },
+    "declined_delivery_ids": {
+      "type": "array",
+      "description": "Courses d\u00e9clin\u00e9es par le livreur, masqu\u00e9es de ses offres",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "full_name",
+    "phone",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

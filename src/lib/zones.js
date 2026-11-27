@@ -1,0 +1,17 @@
+export const ZONES = [
+  'Bè',
+  'Bè-Kpota',
+  'Adidogomé',
+  'Agoè-Nyivé',
+  'Agoè-Zongo',
+  'Tokoin',
+  'Kodjoviakopé',
+  'Hédzranawoé',
+  'Nyékonakpoè',
+  'Adakpamé',
+  'Totsi',
+  'Baguida',
+  'Aflao-Gakli',
+  'Légbassito',
+  'Kpogan',
+];

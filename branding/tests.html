@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pléchap — tests de robustesse du logo final</title>
+<style>
+  :root{--encre:#1B2420;--corail:#F0603A;--papier:#FFF6EA;--nuit:#101815;--gris:#64748B;--ligne:#E2E8F0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--papier);color:var(--encre)}
+  header{padding:24px 32px;border-bottom:1px solid var(--ligne)}
+  header h1{margin:0 0 6px;font-size:20px}
+  header p{margin:0;color:var(--gris);font-size:13px}
+  main{padding:24px 32px 48px;max-width:1200px;margin:0 auto}
+  section{margin-bottom:28px}
+  h2{font-size:14px;margin:0 0 12px;letter-spacing:.5px;color:#334155}
+  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .cell{border:1px solid var(--ligne);border-radius:12px;padding:16px;background:#fff;min-width:120px}
+  .cell.dark{background:var(--nuit);border-color:#1F2A26}
+  .cell.photo{background:linear-gradient(120deg,#F0603A,#0E4F47 55%,#101815);position:relative;overflow:hidden}
+  .cell.color{background:var(--corail)}
+  .cell.blur img,.cell.blur svg{filter:blur(1.2px)}
+  img,svg{display:block}
+  .lbl{font-size:11px;color:var(--gris);margin-top:10px}
+  .dark .lbl{color:#9FB3AD}
+  .iconbox{width:120px;height:120px;border-radius:16px;background:#fff;border:1px solid var(--ligne);display:flex;align-items:center;justify-content:center}
+  .iconbox.round{border-radius:999px}
+  .iconbox img,.iconbox svg{width:72px;height:72px}
+  .sizes img{width:64px;height:auto}
+  .sizes .s16 img{width:16px}
+  .sizes .s32 img{width:32px}
+  .sizes .s64 img{width:64px}
+  .header-mock{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#fff;border:1px solid var(--ligne);border-radius:12px;width:100%}
+  .header-mock img{width:150px;height:auto}
+  .header-mock nav{display:flex;gap:14px;font-size:12px;color:var(--gris)}
+  .note{font-size:12px;color:var(--gris);margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tests de robustesse — logo final Pléchap</h1>
+  <p>Monogramme + logotype : fonds clair/sombre, tailles, flou, photo, couleur, conteneurs et en-tête. Page de contrôle, non contractuelle.</p>
+</header>
+<main>
+
+  <section>
+    <h2>1. Fonds clair / sombre</h2>
+    <div class="row">
+      <div class="cell"><img src="final/logo-horizontal-couleur.svg" alt="horizontal clair" style="width:320px"><div class="lbl">horizontal — encre sur papier</div></div>
+      <div class="cell dark"><img src="final/logo-horizontal-sombre.svg" alt="horizontal sombre" style="width:320px"><div class="lbl">horizontal — papier sur nuit</div></div>
+      <div class="cell"><img src="final/logo-vertical-couleur.svg" alt="vertical clair" style="width:130px"><div class="lbl">vertical — encre sur papier</div></div>
+      <div class="cell dark"><img src="final/logo-vertical-sombre.svg" alt="vertical sombre" style="width:130px"><div class="lbl">vertical — papier sur nuit</div></div>
+      <div class="cell"><img src="final/logotype-couleur.svg" alt="logotype clair" style="width:280px"><div class="lbl">logotype — encre sur papier</div></div>
+      <div class="cell dark"><img src="final/logotype-sombre.svg" alt="logotype sombre" style="width:280px"><div class="lbl">logotype — papier sur nuit</div></div>
+      <div class="cell"><img src="final/logotype-sans-accent-couleur.svg" alt="sans accent" style="width:280px"><div class="lbl">sans accent — plechap</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Tailles 16 / 32 / 64 px (icône)</h2>
+    <div class="row sizes">
+      <div class="cell s16"><img src="final/icone-couleur.svg" alt="icone 16" style="width:16px;height:16px"><div class="lbl">icône 16 px</div></div>
+      <div class="cell s32"><img src="final/icone-couleur.svg" alt="icone 32" style="width:32px;height:32px"><div class="lbl">icône 32 px</div></div>
+      <div class="cell s64"><img src="final/icone-couleur.svg" alt="icone 64" style="width:64px;height:64px"><div class="lbl">icône 64 px</div></div>
+      <div class="cell s16"><img src="final/icone-app.svg" alt="app 16" style="width:16px;height:16px"><div class="lbl">app 16 px</div></div>
+      <div class="cell s32"><img src="final/icone-app.svg" alt="app 32" style="width:32px;height:32px"><div class="lbl">app 32 px</div></div>
+      <div class="cell s64"><img src="final/icone-app.svg" alt="app 64" style="width:64px;height:64px"><div class="lbl">app 64 px</div></div>
+    </div>
+    <p class="note">Le logotype complet reste lisible à partir de ~140 px de large ; en dessous, privilégier l'icône.</p>
+  </section>
+
+  <section>
+    <h2>3. Flouté / photo / couleur</h2>
+    <div class="row">
+      <div class="cell blur"><img src="final/icone-couleur.svg" alt="icone floutee" style="width:96px;height:96px"><div class="lbl">floutée 1.2 px</div></div>
+      <div class="cell photo"><img src="final/icone-sombre.svg" alt="icone sur photo" style="width:96px;height:96px"><div class="lbl">sur fond photo/sombre</div></div>
+      <div class="cell color"><img src="final/icone-sombre.svg" alt="icone sur corail" style="width:96px;height:96px"><div class="lbl">sur fond corail</div></div>
+      <div class="cell"><img src="final/icone-couleur.svg" alt="icone sur papier" style="width:96px;height:96px"><div class="lbl">sur fond papier</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Icônes ronde / carrée / app</h2>
+    <div class="row">
+      <div class="iconbox"><img src="final/icone-couleur.svg" alt="icone carre"></div>
+      <div class="iconbox round"><img src="final/icone-couleur.svg" alt="icone ronde"></div>
+      <div class="iconbox dark" style="background:var(--nuit);border-color:#1F2A26"><img src="final/icone-sombre.svg" alt="icone sombre"></div>
+      <div class="iconbox" style="background:#F0603A;border-color:#F0603A"><img src="final/icone-app.svg" alt="icone app" style="width:88px;height:88px"></div>
+      <div class="iconbox round dark" style="background:#101815;border-color:#1F2A26"><img src="final/icone-app-dark.svg" alt="icone app sombre" style="width:88px;height:88px"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. En-tête de site</h2>
+    <div class="header-mock" style="max-width:680px">
+      <img src="final/logo-horizontal-couleur.svg" alt="logo header">
+      <nav><span>Boutique</span><span>Suivi</span><span>Livraison</span><span>Connexion</span></nav>
+    </div>
+    <div class="header-mock dark" style="max-width:680px;background:var(--nuit);border-color:#1F2A26;margin-top:12px">
+      <img src="final/logo-horizontal-sombre.svg" alt="logo header sombre">
+      <nav style="color:#9FB3AD"><span>Boutique</span><span>Suivi</span><span>Livraison</span><span>Connexion</span></nav>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

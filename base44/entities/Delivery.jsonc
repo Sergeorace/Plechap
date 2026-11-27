@@ -1,0 +1,207 @@
+{
+  "name": "Delivery",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "R\u00e9f\u00e9rence lisible de la course, ex: TCK-4821"
+    },
+    "tracking_token": {
+      "type": "string",
+      "description": "Jeton du lien de suivi client"
+    },
+    "delivery_code": {
+      "type": "string",
+      "description": "Code de remise \u00e0 4 chiffres, connu du client uniquement"
+    },
+    "merchant_key": {
+      "type": "string",
+      "description": "Ancien identifiant local de l'espace commer\u00e7ant"
+    },
+    "merchant_user_id": {
+      "type": "string",
+      "description": "Compte commer\u00e7ant qui a cr\u00e9\u00e9 la course"
+    },
+    "merchant_name": {
+      "type": "string"
+    },
+    "merchant_phone": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "description": "Produits confi\u00e9s au livreur",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "qty": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "items_summary": {
+      "type": "string",
+      "description": "R\u00e9sum\u00e9 lisible des produits"
+    },
+    "items_total": {
+      "type": "number",
+      "description": "Valeur des produits (hors frais de livraison)"
+    },
+    "client_name": {
+      "type": "string"
+    },
+    "client_phone": {
+      "type": "string"
+    },
+    "zone": {
+      "type": "string",
+      "description": "Zone de livraison choisie par le commer\u00e7ant, utilis\u00e9e pour filtrer les offres livreurs"
+    },
+    "pickup_address": {
+      "type": "string"
+    },
+    "pickup_landmark": {
+      "type": "string"
+    },
+    "dropoff_address": {
+      "type": "string"
+    },
+    "dropoff_landmark": {
+      "type": "string"
+    },
+    "dropoff_notes": {
+      "type": "string"
+    },
+    "package_desc": {
+      "type": "string"
+    },
+    "package_size": {
+      "type": "string",
+      "enum": [
+        "petit",
+        "moyen",
+        "volumineux"
+      ]
+    },
+    "fee": {
+      "type": "number"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "mobile_money",
+        "cash"
+      ]
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "en_attente",
+        "sequestre",
+        "libere",
+        "rembourse"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "en_attente",
+        "acceptee",
+        "retiree",
+        "en_route",
+        "livree",
+        "annulee"
+      ]
+    },
+    "courier_id": {
+      "type": "string"
+    },
+    "courier_user_id": {
+      "type": "string"
+    },
+    "courier_name": {
+      "type": "string"
+    },
+    "courier_phone": {
+      "type": "string"
+    },
+    "pickup_proof_uri": {
+      "type": "string"
+    },
+    "delivery_proof_uri": {
+      "type": "string"
+    },
+    "courier_lat": {
+      "type": "number"
+    },
+    "courier_lng": {
+      "type": "number"
+    },
+    "last_location_at": {
+      "type": "string"
+    },
+    "time_slot": {
+      "type": "string"
+    },
+    "accepted_at": {
+      "type": "string"
+    },
+    "picked_at": {
+      "type": "string"
+    },
+    "delivered_at": {
+      "type": "string"
+    },
+    "dispute_open": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "code",
+    "tracking_token",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.merchant_user_id": "{{user.id}}"
+        },
+        {
+          "data.courier_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

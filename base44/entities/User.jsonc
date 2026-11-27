@@ -1,0 +1,51 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "description": "The role of the user in the app",
+      "enum": [
+        "admin",
+        "user"
+      ]
+    },
+    "account_type": {
+      "type": "string",
+      "description": "Espace choisi \u00e0 l'inscription : commer\u00e7ant ou livreur",
+      "enum": [
+        "commercant",
+        "livreur"
+      ]
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Nom affich\u00e9 (livreur)"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "shop_name": {
+      "type": "string",
+      "description": "Nom de la boutique (commer\u00e7ant), obligatoire \u00e0 l'inscription"
+    },
+    "shop_logo_url": {
+      "type": "string",
+      "description": "Logo de la boutique, affich\u00e9 en haut de la page d'accueil de la boutique"
+    },
+    "pickup_landmark": {
+      "type": "string",
+      "description": "Point de rep\u00e8re de retrait de la boutique"
+    },
+    "zone": {
+      "type": "string",
+      "description": "Zone de livraison (livreur)"
+    },
+    "vehicle": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "role"
+  ]
+}

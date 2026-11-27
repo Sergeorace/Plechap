@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pléchap — comparaison des concepts de logo</title>
+<style>
+  :root{
+    --encre:#1B2420; --corail:#F0603A; --papier:#FFF6EA; --nuit:#101815; --gris:#64748B; --ligne:#E2E8F0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--papier);color:var(--encre)}
+  header{padding:28px 32px;border-bottom:1px solid var(--ligne)}
+  header h1{margin:0 0 6px;font-size:22px;letter-spacing:.5px}
+  header p{margin:0;color:var(--gris);font-size:14px}
+  main{padding:24px 32px 48px;max-width:1180px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--ligne);border-radius:14px;overflow:hidden}
+  .card h2{margin:0;padding:14px 16px;font-size:15px;border-bottom:1px solid var(--ligne);background:#F8FAFC}
+  .card h2 span{display:block;font-weight:400;color:var(--gris);font-size:12px;margin-top:3px}
+  .preview{display:grid;grid-template-columns:1fr 1fr}
+  .preview>div{padding:22px 16px;display:flex;align-items:center;justify-content:center;min-height:150px}
+  .preview .light{background:var(--papier)}
+  .preview .dark{background:var(--nuit)}
+  .preview img{max-width:100%;height:auto}
+  .wordmark{width:100%}
+  .mark{width:120px}
+  .desc{padding:14px 16px;font-size:13px;line-height:1.5;color:#334155}
+  .desc b{color:var(--encre)}
+  .scores{margin-top:22px;background:#fff;border:1px solid var(--ligne);border-radius:14px;overflow:hidden}
+  .scores h2{margin:0;padding:14px 16px;font-size:15px;border-bottom:1px solid var(--ligne);background:#F8FAFC}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--ligne);text-align:left}
+  th{background:#F8FAFC;font-weight:600}
+  td:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
+  .note{margin-top:16px;font-size:12px;color:var(--gris);line-height:1.5}
+  a{color:var(--corail)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pléchap — 3 pistes de logo</h1>
+  <p>Concepts générés sans Illustrator (Python + fontTools + SVG). Comparez sur fond clair et sombre, puis choisissez une piste pour la finalisation.</p>
+</header>
+<main>
+  <section class="grid">
+
+    <article class="card">
+      <h2>1 — Logotype sur mesure<span>le mot entier dessiné, accent « é » transformé en point signature</span></h2>
+      <div class="preview">
+        <div class="light"><img class="wordmark" src="concepts/logotype-sur-mesure.svg" alt="logotype pléchap clair"></div>
+        <div class="dark"><img class="wordmark" src="concepts/logotype-sur-mesure-dark.svg" alt="logotype pléchap sombre"></div>
+      </div>
+      <div class="desc">
+        <b>Idée :</b> le mot « pléchap » est dessiné en entier avec des proportions optimisées ; l'accent du « é » devient un petit carré corail, signature de la marque.<br>
+        <b>Construction :</b> baseline, hauteur de x, hampe et descendant alignés sur une grille ; crénage optique ajusté à la main ; accent carré centré sur le « e ».
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>2 — Monogramme « p »<span>la hampe du « l » prolongée en descendant de « p », contre-forme = point de repère</span></h2>
+      <div class="preview">
+        <div class="light"><img class="mark" src="concepts/monogramme-p.svg" alt="monogramme p clair"></div>
+        <div class="dark"><img class="mark" src="concepts/monogramme-p-dark.svg" alt="monogramme p sombre"></div>
+      </div>
+      <div class="desc">
+        <b>Idée :</b> un « p » géométrique dont la hampe monte comme un « l » et descend comme un « p » ; la contre-forme carrée évoque le point de repère.<br>
+        <b>Construction :</b> grille 20 px ; tige verticale, bol en angle arrondi, contre-forme carrée inset ; épaisseur constante.
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>3 — Symbole contre-forme<span>la boucle du « p » traversée par un itinéraire vers le point corail</span></h2>
+      <div class="preview">
+        <div class="light"><img class="mark" src="concepts/symbole-contreforme.svg" alt="symbole clair"></div>
+        <div class="dark"><img class="mark" src="concepts/symbole-contreforme-dark.svg" alt="symbole sombre"></div>
+      </div>
+      <div class="desc">
+        <b>Idée :</b> la contre-forme du « p » devient un anneau ; un itinéraire horizontal le traverse jusqu'au carré corail, image du point de remise.<br>
+        <b>Construction :</b> deux cercles concentriques (rayons 84/58) sur grille 20 ; barre d'itinéraire et carré accent alignés sur l'axe horizontal.
+      </div>
+    </article>
+
+  </section>
+
+  <section class="scores">
+    <h2>Notation comparative (1–10)</h2>
+    <table>
+      <thead><tr><th>Critère</th><th>Logotype</th><th>Monogramme p</th><th>Symbole</th></tr></thead>
+      <tbody>
+        <tr><td>Simplicité</td><td>8</td><td>9</td><td>8</td></tr>
+        <tr><td>Mémorabilité</td><td>8</td><td>9</td><td>7</td></tr>
+        <tr><td>Polyvalence</td><td>9</td><td>9</td><td>8</td></tr>
+        <tr><td>Intemporalité</td><td>8</td><td>9</td><td>8</td></tr>
+        <tr><td>Pertinence</td><td>9</td><td>8</td><td>9</td></tr>
+        <tr><td>Originalité</td><td>7</td><td>8</td><td>7</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Le monogramme « p » est la piste la plus solide à ce stade (tous critères ≥ 8 sauf pertinence 8). Le logotype et le symbole sont prometteurs mais demandent une itération si vous les retenez. Voir <a href="tests.html">tests.html</a> pour les tests de taille/fond, <a href="concepts/grille-construction.svg">grille-construction.svg</a> pour la construction, et <a href="pistes-ecartees.md">pistes-ecartees.md</a> pour les idées abandonnées.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 220" role="img" aria-label="Pléchap grille de construction">
+  <title>Pléchap grille de construction</title>
+  <g id="construction" fill="none" stroke="#CBD5E1" stroke-width="1">
+    <path d="M0 0H780M0 220H780M0 0V220M780 0V220"/>
+    <path d="M190 0V220M0 152H780M0 73H780M0 42H780" stroke="#FCA5A5" stroke-dasharray="4 4"/>
+  </g>
+  <g id="monogramme" transform="translate(16,13)" stroke="#94A3B8" fill="none">
+    <rect x="39" y="29" width="30" height="142"/>
+    <path d="M87 60H139A22 22 0 0 1 161 82V117A22 22 0 0 1 139 139H87A22 22 0 0 1 65 117V82A22 22 0 0 1 87 60Z"/>
+    <path d="M99 81H127A5 5 0 0 1 132 86V114A5 5 0 0 1 127 119H99A5 5 0 0 1 94 114V86A5 5 0 0 1 99 81Z" stroke="#F0603A" stroke-dasharray="4 3"/>
+  </g>
+  <g id="logotype" transform="translate(159,32) scale(0.8)" stroke="#94A3B8" fill="none">
+    <path d="M0 150H760"/>
+    <path d="M245.37 22V38" stroke="#F0603A"/>
+  </g>
+</svg>

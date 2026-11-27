@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 46% 97%;
+    --foreground: 22 22% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 22 22% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 22 22% 11%;
+    --primary: 14 84% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 166 58% 18%;
+    --secondary-foreground: 36 46% 97%;
+    --muted: 33 32% 93%;
+    --muted-foreground: 25 10% 44%;
+    --accent: 158 55% 92%;
+    --accent-foreground: 166 58% 18%;
+    --destructive: 0 74% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 22% 88%;
+    --input: 30 22% 88%;
+    --ring: 14 84% 54%;
+    --chart-1: 14 84% 54%;
+    --chart-2: 166 58% 30%;
+    --chart-3: 42 92% 58%;
+    --chart-4: 199 55% 45%;
+    --chart-5: 292 30% 55%;
+    --radius: 1rem;
+    --font-heading: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 36 46% 97%;
+    --sidebar-foreground: 22 22% 20%;
+    --sidebar-primary: 14 84% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 33 32% 93%;
+    --sidebar-accent-foreground: 22 22% 11%;
+    --sidebar-border: 30 22% 88%;
+    --sidebar-ring: 14 84% 54%;
+  }
+
+  .dark {
+    --background: 22 20% 8%;
+    --foreground: 36 46% 96%;
+    --card: 22 18% 12%;
+    --card-foreground: 36 46% 96%;
+    --popover: 22 18% 12%;
+    --popover-foreground: 36 46% 96%;
+    --primary: 14 84% 58%;
+    --primary-foreground: 22 22% 8%;
+    --secondary: 158 40% 70%;
+    --secondary-foreground: 22 22% 8%;
+    --muted: 22 14% 18%;
+    --muted-foreground: 30 12% 65%;
+    --accent: 166 30% 20%;
+    --accent-foreground: 158 50% 88%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 22 14% 20%;
+    --input: 22 14% 20%;
+    --ring: 14 84% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .grain {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.055) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .soft-card {
+    @apply rounded-[1.75rem] border border-border/70 bg-card shadow-[0_1px_2px_rgba(28,20,14,0.04),0_18px_40px_-24px_rgba(28,20,14,0.28)];
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 48s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+@layer components {
+  .showcase-grid {
+    background-image: linear-gradient(hsl(var(--foreground) / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground) / 0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+    -webkit-mask-image: radial-gradient(circle at 50% 45%, black 8%, transparent 70%);
+    mask-image: radial-gradient(circle at 50% 45%, black 8%, transparent 70%);
+  }
+
+  .showcase-orbit {
+    background: conic-gradient(
+      from 0deg,
+      transparent,
+      hsl(var(--primary) / 0.5),
+      transparent 28%,
+      hsl(var(--secondary) / 0.4),
+      transparent 62%
+    );
+    -webkit-mask: radial-gradient(closest-side, transparent 72%, black 73%);
+    mask: radial-gradient(closest-side, transparent 72%, black 73%);
+    animation: showcase-spin 26s linear infinite;
+  }
+}
+
+@keyframes showcase-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes showcase-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes showcase-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.showcase-float {
+  animation: showcase-float 7s ease-in-out infinite;
+}
+
+.showcase-progress {
+  animation-name: showcase-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+#base44-edit-badge,
+#base44-modal-overlay {
+  display: none !important;
+}

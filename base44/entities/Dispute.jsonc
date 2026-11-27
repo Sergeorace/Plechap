@@ -1,0 +1,64 @@
+{
+  "name": "Dispute",
+  "type": "object",
+  "properties": {
+    "delivery_id": {
+      "type": "string"
+    },
+    "delivery_ref": {
+      "type": "string"
+    },
+    "opened_by": {
+      "type": "string",
+      "enum": [
+        "client",
+        "commercant",
+        "livreur"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "details": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ouvert",
+        "en_cours",
+        "resolu"
+      ]
+    },
+    "resolution": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "delivery_id",
+    "reason",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

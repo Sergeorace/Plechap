@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pléchap — logo final (monogramme + logotype)</title>
+<style>
+  :root{--encre:#1B2420;--corail:#F0603A;--papier:#FFF6EA;--nuit:#101815;--gris:#64748B;--ligne:#E2E8F0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--papier);color:var(--encre)}
+  header{padding:26px 32px;border-bottom:1px solid var(--ligne)}
+  header h1{margin:0 0 6px;font-size:22px}
+  header p{margin:0;color:var(--gris);font-size:14px}
+  main{padding:24px 32px 48px;max-width:1100px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--ligne);border-radius:14px;overflow:hidden}
+  .card h2{margin:0;padding:12px 16px;font-size:14px;border-bottom:1px solid var(--ligne);background:#F8FAFC}
+  .row{display:grid;grid-template-columns:1fr 1fr}
+  .row>div{padding:22px 16px;display:flex;align-items:center;justify-content:center;min-height:140px}
+  .light{background:var(--papier)}
+  .dark{background:var(--nuit)}
+  img{max-width:100%;height:auto}
+  .h{width:100%}
+  .v{width:150px}
+  .i{width:120px}
+  .t{width:100%}
+  .note{margin-top:16px;font-size:12px;color:var(--gris)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pléchap — logo final</h1>
+  <p>Combinaison retenue : monogramme « p » + logotype « pléchap ». Variantes couleur, noir &amp; blanc et fond sombre.</p>
+</header>
+<main>
+  <div class="grid">
+    <section class="card"><h2>Logo horizontal</h2><div class="row"><div class="light"><img class="h" src="logo-horizontal-couleur.svg" alt="horizontal couleur"></div><div class="dark"><img class="h" src="logo-horizontal-sombre.svg" alt="horizontal sombre"></div></div></section>
+    <section class="card"><h2>Logo vertical</h2><div class="row"><div class="light"><img class="v" src="logo-vertical-couleur.svg" alt="vertical couleur"></div><div class="dark"><img class="v" src="logo-vertical-sombre.svg" alt="vertical sombre"></div></div></section>
+    <section class="card"><h2>Icône / monogramme</h2><div class="row"><div class="light"><img class="i" src="icone-couleur.svg" alt="icone couleur"></div><div class="dark"><img class="i" src="icone-sombre.svg" alt="icone sombre"></div></div></section>
+    <section class="card"><h2>Logotype seul</h2><div class="row"><div class="light"><img class="t" src="logotype-couleur.svg" alt="logotype couleur"></div><div class="dark"><img class="t" src="logotype-sombre.svg" alt="logotype sombre"></div></div></section>
+    <section class="card"><h2>Icône app (favicon / manifest)</h2><div class="row"><div class="light" style="background:#FFF6EA"><img class="i" src="icone-app.svg" alt="icone app"></div><div class="dark" style="background:#101815"><img class="i" src="icone-app-dark.svg" alt="icone app sombre"></div></div></section>
+    <section class="card"><h2>Logotype sans accent</h2><div class="row"><div class="light"><img class="t" src="logotype-sans-accent-couleur.svg" alt="sans accent couleur"></div><div class="dark"><img class="t" src="logotype-sans-accent-sombre.svg" alt="sans accent sombre"></div></div></section>
+  </div>
+  <p class="note">Exports : <a href="grille-construction.svg">grille-construction.svg</a> · PNG dans <code>png/</code> · PDF dans <code>pdf/</code> · EPS dans <code>eps/</code> · favicon <code>favicon.svg</code>/<code>favicon.ico</code> · <code>og-image.png</code> · <code>social-profile.png</code> · <code>social-banner.png</code> · <a href="snippet-integration.html">snippet-integration.html</a> · <a href="guide-de-marque.html">guide-de-marque.html</a> · <a href="README.md">README.md</a></p>
+</main>
+</body>
+</html>
