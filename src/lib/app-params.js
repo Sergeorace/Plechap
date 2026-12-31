@@ -23,6 +23,12 @@ const getAppParams = () => {
 }
 
 
-export const appParams = {
-	...getAppParams()
+const params = getAppParams();
+const isValidAppId = (value) => /^[a-f0-9]{24}$/i.test(String(value || ''));
+if (typeof window !== 'undefined') {
+  const missing = [];
+  if (!params.appId) missing.push('VITE_BASE44_APP_ID');
+  if (missing.length) console.error('[config] Missing required environment variable(s): ' + missing.join(', '));
+  if (params.appId && !isValidAppId(params.appId)) console.error('[config] VITE_BASE44_APP_ID has an invalid format.');
 }
+export const appParams = { ...params };
