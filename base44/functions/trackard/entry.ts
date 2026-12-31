@@ -14,6 +14,19 @@ const randomDigits = (len) => {
 
 const fail = (status, message) => Response.json({ error: message }, { status });
 
+const badId = (value) => Boolean(value) && !/^[a-zA-Z0-9_-]{1,80}$/.test(String(value));
+
+const safeError = (error) => {
+  const status = Number(error?.status || error?.statusCode || 500);
+  if (status === 401) return fail(401, 'Connectez-vous pour continuer.');
+  if (status === 403) return fail(403, 'Accès refusé.');
+  if (status === 404) return fail(404, 'Ressource introuvable.');
+  if (status === 429) return fail(429, 'Trop de demandes. Réessayez dans un instant.');
+  // Never leak internal error messages or stack traces to callers.
+  console.error('[trackard] internal error', { name: error?.name, status });
+  return fail(500, 'Une erreur interne est survenue.');
+};
+
 const ORDER_DELIVERY_FEE = 1500;
 
 // Référence de course unique, ex: TCK-4821
@@ -58,10 +71,51 @@ const logEvent = (db, delivery, type, title, detail, actor) =>
     actor: actor || '',
   });
 
+// Authenticated merchant/courier views: remove secrets and one-time handover codes.
 const stripSecrets = (delivery) => {
-  const { merchant_key, delivery_code, ...rest } = delivery;
+  const { merchant_key, tracking_token, delivery_code, ...rest } = delivery;
   return rest;
 };
+
+// Allow-list of fields safe to return on public tracking pages.
+const publicDelivery = (delivery) => ({
+  id: delivery.id,
+  code: delivery.code || '',
+  status: delivery.status || 'en_attente',
+  payment_status: delivery.payment_status || 'en_attente',
+  payment_method: delivery.payment_method || 'cash',
+  fee: Number(delivery.fee || 0),
+  dispute_open: Boolean(delivery.dispute_open),
+  courier_name: delivery.courier_name || '',
+  courier_phone: delivery.courier_phone || '',
+  courier_lat: typeof delivery.courier_lat === 'number' ? delivery.courier_lat : null,
+  courier_lng: typeof delivery.courier_lng === 'number' ? delivery.courier_lng : null,
+  last_location_at: delivery.last_location_at || '',
+  accepted_at: delivery.accepted_at || '',
+  picked_at: delivery.picked_at || '',
+  delivered_at: delivery.delivered_at || '',
+  dropoff_address: delivery.dropoff_address || '',
+  dropoff_landmark: delivery.dropoff_landmark || '',
+  dropoff_notes: delivery.dropoff_notes || '',
+  package_desc: delivery.package_desc || '',
+  package_size: delivery.package_size || '',
+  items_summary: delivery.items_summary || '',
+  delivery_code: delivery.delivery_code || '',
+});
+
+// Code-only lookup (TCK-XXXX is short and guessable): expose status only.
+// Full tracking details require the unguessable tracking_token link.
+const minimalDelivery = (delivery) => ({
+  id: delivery.id,
+  code: delivery.code || '',
+  status: delivery.status || 'en_attente',
+  payment_status: delivery.payment_status || 'en_attente',
+  courier_name: delivery.courier_name || '',
+  accepted_at: delivery.accepted_at || '',
+  picked_at: delivery.picked_at || '',
+  delivered_at: delivery.delivered_at || '',
+  restricted: true,
+});
 
 async function signProofs(db, deliveries) {
   const targets = deliveries.filter((d) => d.pickup_proof_uri || d.delivery_proof_uri).slice(0, 12);
@@ -97,7 +151,11 @@ export default async function (req) {
     const base44 = createClientFromRequest(req);
     const db = base44.asServiceRole;
     const body = await req.json().catch(() => ({}));
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return fail(400, 'Requête invalide.');
     const action = clean(body.action, 60);
+    for (const field of ['delivery_id', 'courier_id', 'user_id', 'merchant_id', 'product_id', 'dispute_id']) {
+      if (badId(body[field])) return fail(400, 'Identifiant invalide.');
+    }
 
     const courierActions = action.startsWith('courier_');
     const adminActions = action.startsWith('admin_');
@@ -117,6 +175,19 @@ export default async function (req) {
     }
 
     if (action === 'merchant_create') {
+      // Basic server-side idempotency guard against duplicate submissions (double-click / retries).
+      const recent = await db.entities.Delivery.filter(
+        { merchant_user_id: user.id },
+        { sort: '-created_date', limit: 10 }
+      );
+      const recentDup = (recent.items || []).find((d) => {
+        const sameClient = (d.client_phone || '') === clean(body.client_phone, 40);
+        const sameDrop = (d.dropoff_address || '') === clean(body.dropoff_address);
+        const age = d.created_date ? Date.now() - new Date(d.created_date).getTime() : Infinity;
+        return sameClient && sameDrop && age < 2 * 60 * 1000 && ['en_attente', 'acceptee', 'retiree', 'en_route'].includes(d.status);
+      });
+      if (recentDup) return Response.json({ delivery: recentDup, deduped: true });
+
       const items = (Array.isArray(body.items) ? body.items : [])
         .slice(0, 20)
         .map((raw) => ({
@@ -150,12 +221,13 @@ export default async function (req) {
         payment_method: body.payment_method === 'cash' ? 'cash' : 'mobile_money',
         time_slot: clean(body.time_slot, 60),
       };
-      const fee = Number(body.fee);
+      const fee = Math.round(Number(body.fee));
 
       if (!items.length) return fail(400, 'Choisissez au moins un produit à livrer.');
       if (!payload.client_name || !payload.client_phone) return fail(400, 'Nom et téléphone du client requis.');
       if (!payload.dropoff_address || !payload.dropoff_landmark) return fail(400, 'Adresse et point de repère requis.');
-      if (!Number.isFinite(fee) || fee <= 0) return fail(400, 'Frais de livraison invalides.');
+      // Server-side amount guardrail: never trust an arbitrary client-supplied fee.
+      if (!Number.isFinite(fee) || fee < 500 || fee > 50000) return fail(400, 'Frais de livraison invalides.');
 
       const code = await uniqueDeliveryCode(db);
 
@@ -239,6 +311,7 @@ export default async function (req) {
     }
 
     if (action === 'merchant_couriers') {
+      // Merchant's courier picker only needs display/selection fields, not phone numbers.
       const page = await db.entities.Courier.filter({ status: 'verifie' }, { sort: '-created_date', limit: 60 });
       const norm = (value) =>
         String(value || '')
@@ -254,7 +327,6 @@ export default async function (req) {
           return {
             id: courier.id,
             full_name: courier.full_name,
-            phone: courier.phone || '',
             zone: courier.zone || '',
             vehicle: courier.vehicle || '',
             rating: Number(courier.rating || 0),
@@ -567,9 +639,9 @@ export default async function (req) {
       const token = clean(body.token, 120);
       if (!token) return fail(400, 'Code de suivi manquant.');
 
-      let delivery = null;
       const byToken = await db.entities.Delivery.filter({ tracking_token: token }, { limit: 1 });
-      delivery = (byToken.items || [])[0] || null;
+      let delivery = (byToken.items || [])[0] || null;
+      const viaToken = Boolean(delivery);
       if (!delivery) {
         const byCode = await db.entities.Delivery.filter({ code: token.toUpperCase() }, { limit: 1 });
         delivery = (byCode.items || [])[0] || null;
@@ -577,14 +649,24 @@ export default async function (req) {
       if (!delivery) return fail(404, 'Aucune course ne correspond à ce code.');
 
       const events = await eventsFor(db, [delivery.id]);
-      const proofs = await signProofs(db, [delivery]);
-      const disputePage = await db.entities.Dispute.filter({ delivery_id: delivery.id }, { sort: '-created_date', limit: 3 });
+      const proofs = viaToken ? await signProofs(db, [delivery]) : {};
+      const disputePage = viaToken
+        ? await db.entities.Dispute.filter({ delivery_id: delivery.id }, { sort: '-created_date', limit: 3 })
+        : { items: [] };
 
       return Response.json({
-        delivery: stripSecrets(delivery) && { ...delivery, merchant_key: undefined },
-        events,
+        delivery: viaToken ? publicDelivery(delivery) : minimalDelivery(delivery),
+        events: (events || []).map((event) => viaToken
+          ? (({ actor, ...rest }) => rest)(event)
+          : { type: event.type, title: event.title, created_date: event.created_date }),
         proofs,
-        disputes: disputePage.items || [],
+        disputes: (disputePage.items || []).map((d) => ({
+          id: d.id,
+          status: d.status,
+          reason: d.reason,
+          details: d.details,
+          created_date: d.created_date,
+        })),
       });
     }
 
@@ -615,8 +697,17 @@ export default async function (req) {
     }
 
     if (action === 'courier_roster') {
+      // Public/minimal roster: never expose courier phone numbers or internal fields.
       const page = await db.entities.Courier.filter({}, { sort: '-created_date', limit: 50 });
-      return Response.json({ couriers: page.items || [] });
+      const couriers = (page.items || []).map((courier) => ({
+        id: courier.id,
+        full_name: courier.full_name,
+        zone: courier.zone || '',
+        vehicle: courier.vehicle || '',
+        status: courier.status || 'en_attente',
+        deliveries_count: Number(courier.deliveries_count || 0),
+      }));
+      return Response.json({ couriers });
     }
 
     if (action === 'courier_register' || action === 'courier_me') {
@@ -956,6 +1047,6 @@ export default async function (req) {
 
     return fail(400, 'Action inconnue.');
   } catch (error) {
-    return Response.json({ error: error.message }, { status: 500 });
+    return safeError(error);
   }
 }

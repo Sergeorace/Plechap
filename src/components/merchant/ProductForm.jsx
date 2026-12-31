@@ -18,6 +18,17 @@ export default function ProductForm({ merchant, onSaved }) {
   const upload = async (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+    if (!allowed.includes(file.type)) {
+      setError(tr('Format image non autorisé. Utilisez JPG, PNG, WEBP ou GIF.', 'Image format not allowed. Use JPG, PNG, WEBP, or GIF.'));
+      event.target.value = '';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError(tr('Image trop volumineuse (max 5 Mo).', 'Image too large (max 5 MB).'));
+      event.target.value = '';
+      return;
+    }
     setUploading(true);
     setError('');
     try {
@@ -27,6 +38,7 @@ export default function ProductForm({ merchant, onSaved }) {
       setError(tr("L'envoi de la photo a échoué", 'Photo upload failed'));
     } finally {
       setUploading(false);
+      event.target.value = '';
     }
   };
 

@@ -11,6 +11,13 @@ export default function PickupStep({ onConfirm, busy, error }) {
   const handleFile = async (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowed.includes(file.type) || file.size > 6 * 1024 * 1024) {
+      setUploadError('Image invalide (JPG/PNG/WEBP, max 6 Mo).');
+      setFileUri('');
+      event.target.value = '';
+      return;
+    }
     setPreview(URL.createObjectURL(file));
     setUploading(true);
     setUploadError('');
@@ -21,6 +28,7 @@ export default function PickupStep({ onConfirm, busy, error }) {
       setFileUri('');
     } finally {
       setUploading(false);
+      event.target.value = '';
     }
   };
 

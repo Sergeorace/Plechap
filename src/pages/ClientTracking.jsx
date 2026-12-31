@@ -70,6 +70,7 @@ export default function ClientTracking() {
   }
 
   const d = { ...data.delivery, ...(live || {}) };
+  const restricted = Boolean(data.delivery.restricted || d.restricted);
   const proofs = data.proofs?.[d.id] || {};
   const meta = STATUS[d.status] || STATUS.en_attente;
   const delivered = d.status === 'livree';
@@ -87,6 +88,11 @@ export default function ClientTracking() {
       </header>
 
       <main className="mx-auto w-full max-w-lg space-y-3 px-4 pb-14">
+        {restricted ? (
+          <section className="soft-card p-4 text-xs text-muted-foreground">
+            Suivi limité par code : pour afficher le code de remise, l’adresse et les coordonnées du livreur, utilisez le lien privé reçu par SMS.
+          </section>
+        ) : null}
         <section className={`rounded-[1.75rem] px-5 py-6 ${delivered ? 'bg-secondary text-secondary-foreground' : 'bg-primary text-primary-foreground'}`}>
           <p className="text-[11px] uppercase tracking-[0.16em] opacity-70">Course {d.code}</p>
           <h1 className="mt-1.5 flex items-center gap-2 text-2xl font-semibold leading-tight">
@@ -101,7 +107,7 @@ export default function ClientTracking() {
           ) : null}
         </section>
 
-        {!delivered && d.status !== 'annulee' ? (
+        {!restricted && !delivered && d.status !== 'annulee' && d.delivery_code ? (
           <section className="soft-card p-5">
             <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
               <KeyRound className="h-3.5 w-3.5" /> Votre code de remise
@@ -130,9 +136,11 @@ export default function ClientTracking() {
                 <p className="text-sm font-semibold">{d.courier_name}</p>
                 <p className="text-xs text-muted-foreground">Livreur vérifié Pléchap</p>
               </div>
-              <a href={`tel:${d.courier_phone}`} className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3.5 py-2.5 text-xs font-bold">
-                <Phone className="h-3.5 w-3.5" /> Appeler
-              </a>
+              {d.courier_phone ? (
+                <a href={`tel:${d.courier_phone}`} className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3.5 py-2.5 text-xs font-bold">
+                  <Phone className="h-3.5 w-3.5" /> Appeler
+                </a>
+              ) : null}
             </div>
           ) : (
             <p className="mt-2 text-sm text-muted-foreground">Recherche d’un livreur proche de la boutique…</p>
@@ -151,18 +159,20 @@ export default function ClientTracking() {
           </section>
         ) : null}
 
-        <section className="soft-card p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Adresse de livraison</p>
-          <p className="mt-2 flex items-start gap-2 text-sm font-semibold">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-            <span>{d.dropoff_landmark}<span className="block text-xs font-normal text-muted-foreground">{d.dropoff_address}</span></span>
-          </p>
-          {d.dropoff_notes ? <p className="mt-2 rounded-xl bg-muted/70 px-3 py-2 text-xs text-muted-foreground">{d.dropoff_notes}</p> : null}
-          <div className="mt-3 flex items-center justify-between border-t border-border/70 pt-3 text-xs">
-            <span className="text-muted-foreground">{PAYMENT_LABEL[d.payment_method]} · {fcfa(d.fee)}</span>
-            <span className={`font-semibold ${payment.tone}`}>{payment.label}</span>
-          </div>
-        </section>
+        {!restricted ? (
+          <section className="soft-card p-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Adresse de livraison</p>
+            <p className="mt-2 flex items-start gap-2 text-sm font-semibold">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <span>{d.dropoff_landmark}<span className="block text-xs font-normal text-muted-foreground">{d.dropoff_address}</span></span>
+            </p>
+            {d.dropoff_notes ? <p className="mt-2 rounded-xl bg-muted/70 px-3 py-2 text-xs text-muted-foreground">{d.dropoff_notes}</p> : null}
+            <div className="mt-3 flex items-center justify-between border-t border-border/70 pt-3 text-xs">
+              <span className="text-muted-foreground">{PAYMENT_LABEL[d.payment_method]} · {fcfa(d.fee)}</span>
+              <span className={`font-semibold ${payment.tone}`}>{payment.label}</span>
+            </div>
+          </section>
+        ) : null}
 
         {proofs.pickup_url || proofs.delivery_url ? (
           <section className="soft-card p-5">

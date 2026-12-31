@@ -11,6 +11,12 @@ export default function DeliverStep({ onConfirm, busy, error }) {
   const handleFile = async (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowed.includes(file.type) || file.size > 6 * 1024 * 1024) {
+      setFileUri('');
+      event.target.value = '';
+      return;
+    }
     setPreview(URL.createObjectURL(file));
     setUploading(true);
     try {
@@ -19,6 +25,7 @@ export default function DeliverStep({ onConfirm, busy, error }) {
       setFileUri('');
     } finally {
       setUploading(false);
+      event.target.value = '';
     }
   };
 
