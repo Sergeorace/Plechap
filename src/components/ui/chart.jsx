@@ -46,35 +46,38 @@ const ChartContainer = React.forwardRef(({ id, className, children, config, ...p
 })
 ChartContainer.displayName = "Chart"
 
+const SAFE_ID = /^[a-zA-Z0-9_-]+$/;
+const SAFE_COLOR = /^(#[0-9a-fA-F]{3,8}|rgba?\([0-9.,%\s]+\)|hsla?\([0-9.,%\sdegturnrad]+\)|var\(--[a-zA-Z0-9_-]+\)|[a-zA-Z]{3,20})$/;
+
 const ChartStyle = ({
   id,
   config
 }) => {
-  const colorConfig = Object.entries(config).filter(([, config]) => config.theme || config.color)
+  const colorConfig = Object.entries(config || {}).filter(([, item]) => item?.theme || item?.color)
 
   if (!colorConfig.length) {
     return null
   }
 
-  return (
-    (<style
-      dangerouslySetInnerHTML={{
-        __html: Object.entries(THEMES)
-          .map(([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
-${colorConfig
-.map(([key, itemConfig]) => {
-const color =
-  itemConfig.theme?.[theme] ||
-  itemConfig.color
-return color ? `  --color-${key}: ${color};` : null
-})
-.join("\n")}
-}
-`)
-          .join("\n"),
-      }} />)
-  );
+  const safeId = SAFE_ID.test(String(id)) ? String(id) : 'chart';
+
+  const css = Object.entries(THEMES)
+    .map(([theme, prefix]) => {
+      const vars = colorConfig
+        .map(([key, itemConfig]) => {
+          const raw = itemConfig.theme?.[theme] || itemConfig.color;
+          if (!SAFE_COLOR.test(String(raw || '')) || !SAFE_ID.test(String(key))) return null;
+          return `  --color-${key}: ${raw};`;
+        })
+        .filter(Boolean)
+        .join('\n');
+      return vars ? `${prefix} [data-chart=${safeId}] {\n${vars}\n}` : null;
+    })
+    .filter(Boolean)
+    .join('\n');
+
+  if (!css) return null;
+  return <style dangerouslySetInnerHTML={{ __html: css }} />;
 }
 
 const ChartTooltip = RechartsPrimitive.Tooltip
